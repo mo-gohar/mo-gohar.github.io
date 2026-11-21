@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamed Gohar Portfolio</title>
+<meta name="description" content="Python and Excel automation for small businesses: automatic reports, clean contact lists, dashboards, bulk PDFs and price tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  a working professional's site: calm, exact, a little scientific
+   IDEA   a lab plate: the client's messy file on the left, the cleaned result on the right, each fix keyed
+   PICTURE before/after specimen tables with numbered faults (carmine) and their fixes (prussian)
+   COLOUR white ground, ink #10131a, carmine for errors, prussian blue for clean output; night #0f1217
+   TYPE   Literata 600 display + Literata text
+   LAYOUT title across the top, plate full width with its key column at right; phone: title, plate, key */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e9ecf2);--soft:light-dark(#4a5160,#a9b0bd);--line:light-dark(#dde1e8,#2a303b);--panel:light-dark(#f5f7fa,#161b23);--red:light-dark(#c1121f,#ff6b74);--blue:light-dark(#0b4f8a,#7fb6ec);--blue-bg:light-dark(#0b4f8a,#123a60);--redtint:light-dark(#fbe9ea,#3a1a1e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Literata,Georgia,"Times New Roman",serif;overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--blue)}
+h1,h2,h3{font-weight:600;line-height:1.08;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(28px,3.4vw,40px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 .8em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;padding-inline:max(5vw,16px);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding-block:12px}
+nav strong{font-size:18px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--blue);text-decoration:underline}
+.lede{font-size:clamp(17px,1.6vw,19px);color:var(--soft);max-width:62ch;margin-top:16px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:6px;font:600 16px Literata,Georgia,serif;text-decoration:none;border:1.5px solid var(--blue);color:var(--blue)}
+.btn.solid{background:var(--blue-bg);border-color:var(--blue-bg);color:#fff}
+.btn:hover,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.plate{margin:clamp(28px,4vw,44px) 0 0;display:grid;grid-template-columns:minmax(0,1.4fr) auto minmax(0,1fr) minmax(0,.75fr);gap:18px;align-items:stretch;border-top:2px solid var(--ink);padding-top:18px}
+.specimen{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:flex;flex-direction:column}
+.specimen h3{font-size:15px;font-weight:700;margin-bottom:10px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 8px}
+.specimen h3 span{font-weight:400;color:var(--soft)}
+.mini{width:100%;border-collapse:collapse;font:13px/1.35 ui-monospace,Menlo,Consolas,monospace}
+.mini th{text-align:left;font:600 13px Literata,Georgia,serif;color:var(--soft);border-bottom:1px solid var(--line);padding:4px 6px}
+.mini td{padding:6px;border-bottom:1px solid var(--line);white-space:nowrap}
+.mini td.r{text-align:right}
+.scroll{overflow-x:auto}
+.bad{color:var(--red);background:var(--redtint);border-radius:3px}
+.good{color:var(--blue)}
+.dup td{text-decoration:line-through;text-decoration-color:var(--red);opacity:.75}
+sup{font:700 11px Literata,serif;color:var(--red);margin-left:2px}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--blue)}
+.arrow svg{width:46px;height:46px}
+.bars{margin-top:auto;padding-top:14px;display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13.5px}
+.bar i{display:block;height:12px;background:var(--blue);border-radius:2px}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{list-style:none;margin:0;padding:0;display:grid;gap:12px;align-content:start;font-size:15px}
+.key li{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:4px}
+.key b{color:var(--red);font-weight:700}
+.key em{font-style:normal;color:var(--blue);font-weight:600}
+.note{font-size:14px;color:var(--soft)}
+.section-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+.section-head p{color:var(--soft);margin:0}
+.project{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(20px,3vw,44px);align-items:start;padding-block:clamp(26px,3.4vw,44px);border-top:1px solid var(--line)}
+.shot{border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.shot.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.414fr);gap:10px;align-items:center;background:var(--panel);padding:10px}
+.shot.pair img{border:1px solid var(--line);background:#fff}
+.term{background:#10131a;color:#d7dde7;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;padding:14px 16px;margin:10px 0 0;border-radius:6px;overflow-x:auto;white-space:pre}
+.term .g{color:#7fe0a0}
+.term .d{color:#8b93a1}
+.project h3{margin-bottom:10px}
+.project ul{margin:0 0 14px;padding-left:1.1em}
+.project li{margin-bottom:4px}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.figs div{border-top:2px solid var(--blue);padding-top:6px}
+.figs b{display:block;font-size:clamp(22px,2.4vw,26px);font-weight:600;line-height:1.1;color:var(--blue);font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:13.5px;color:var(--soft)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13.5px}
+.tags span{border:1px solid var(--line);border-radius:20px;padding:2px 10px;color:var(--soft)}
+.code{display:inline-block;margin-top:14px;font-weight:600;text-decoration:none;padding:8px 0}
+.code:hover,.code:focus-visible{text-decoration:underline}
+.services{background:var(--panel);border-block:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2.4vw,30px)}
+.svc h3{font-size:20px;margin-bottom:8px}
+.svc p{font-size:16px}
+.svc .io{font-size:14.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:8px}
+.svc .io b{color:var(--ink);font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.step{border-left:2px solid var(--blue);padding-left:14px}
+.step h3{font-size:19px;margin-bottom:6px}
+.step p{font-size:15.5px;color:var(--soft);margin:0}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px)}
+.contact{background:var(--blue-bg);color:#fff}
+.contact a{color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact p{color:#dbe7f3}
+.mail{font-size:clamp(20px,2.4vw,28px);font-weight:600;overflow-wrap:anywhere}
+.contact .btn{border-color:#fff;color:#fff}
+.contact .btn.solid{background:#fff;color:#0b4f8a}
+footer{font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+@media(max-width:1000px){.plate{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg);width:36px;height:36px}.key{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.project,.about,.contact .wrap,.section-head{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){body{font-size:16px}.plate{grid-template-columns:minmax(0,1fr)}.arrow svg{transform:rotate(90deg);width:36px;height:36px}.key{grid-template-columns:minmax(0,1fr)}.grid3,.steps{grid-template-columns:minmax(0,1fr)}nav strong{width:100%}.shot.pair{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <strong>Mohamed Gohar</strong>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#process">How it works</a>
+    <a href="#contact">Contact</a>
+    <a href="https://github.com/mo-gohar">GitHub</a>
+  </div>
+</nav>
+
+<header class="band" style="padding-bottom:clamp(20px,3vw,40px)">
+  <div class="wrap">
+    <h1>Python &amp; Excel automation for small businesses</h1>
+    <p class="lede">I build tools that take the spreadsheets you fix by hand every week, clean them, and turn them into finished reports, contact lists, dashboards and PDFs in one click.</p>
+    <div class="cta">
+      <a class="btn solid" href="#work">See five projects</a>
+      <a class="btn" href="#contact">Send me a sample file</a>
+    </div>
+
+    <figure class="plate" aria-label="Example: a messy sales export cleaned into a report">
+      <div class="specimen">
+        <h3>Your export <span>sales_april.csv</span></h3>
+        <div class="scroll">
+        <table class="mini">
+          <thead><tr><th>Item</th><th>Qty</th><th>Price</th><th>Email</th></tr></thead>
+          <tbody>
+            <tr><td><span class="bad">&nbsp;WIRELESS MOUSE</span><sup>1</sup></td><td class="r">2</td><td class="r">350</td><td>omar@example.com</td></tr>
+            <tr><td>USB-C Hub</td><td class="r">1</td><td class="r"><span class="bad">"1,250 EGP"</span><sup>2</sup></td><td><span class="bad">nour@exmaple.com</span><sup>3</sup></td></tr>
+            <tr><td>Laptop Stand</td><td class="r"><span class="bad">two</span><sup>4</sup></td><td class="r">650</td><td>aya@example.org</td></tr>
+            <tr class="dup"><td>USB-C Hub</td><td class="r">1</td><td class="r">"1,250 EGP"</td><td>nour@exmaple.com</td></tr>
+            <tr><td>wireless mouse</td><td class="r">1</td><td class="r">360</td><td>ali@example.net</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p class="note" style="margin:10px 0 0">The crossed-out row is the same order exported twice.<sup>5</sup></p>
+      </div>
+
+      <div class="arrow" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24h34M28 12l12 12-12 12"/></svg>
+      </div>
+
+      <div class="specimen">
+        <h3>Your report <span>sales_report.xlsx</span></h3>
+        <table class="mini">
+          <thead><tr><th>Product</th><th>Units</th><th>Revenue</th></tr></thead>
+          <tbody>
+            <tr><td class="good">Wireless Mouse</td><td class="r">3</td><td class="r">1,060</td></tr>
+            <tr><td class="good">USB-C Hub</td><td class="r">1</td><td class="r">1,250</td></tr>
+            <tr><td>Laptop Stand</td><td class="r">–</td><td class="r good">to check</td></tr>
+          </tbody>
+        </table>
+        <div class="bars" aria-label="Revenue by product">
+          <div class="bar"><span>USB-C Hub</span><i style="width:100%"></i><b>1,250</b></div>
+          <div class="bar"><span>Wireless Mouse</span><i style="width:85%"></i><b>1,060</b></div>
+        </div>
+      </div>
+
+      <ol class="key">
+        <li><b>1</b><span>Spacing and capitals unified. <em>Wireless Mouse</em></span></li>
+        <li><b>2</b><span>Price typed as text turned into a number. <em>1,250</em></span></li>
+        <li><b>3</b><span>Email typo corrected. <em>example.com</em></span></li>
+        <li><b>4</b><span>Impossible value held back and listed for you, never guessed.</span></li>
+        <li><b>5</b><span>Duplicate removed and logged, so totals are right.</span></li>
+      </ol>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Five working projects</h2>
+      <p>Each one solves a job small businesses still do by hand. All run on generated sample data, so no real customer information is shown.</p>
+    </div>
+
+    <article class="project">
+      <div class="shot"><img src="img/report.webp" width="690" height="601" alt="Excel sales report with KPI cards, a monthly table with growth, and a revenue trend chart"></div>
+      <div>
+        <h3>Monthly sales report, built automatically</h3>
+        <p>Six monthly exports with different column names, a CSV mixed in, typos and duplicates become one formatted Excel report in a few seconds.</p>
+        <ul>
+          <li>KPIs, monthly trend with growth, breakdowns by product, region and channel</li>
+          <li>Native Excel charts and live SUM totals</li>
+          <li>A data-quality sheet listing every fix and every excluded row</li>
+        </ul>
+        <div class="figs">
+          <div><b>1,205</b><span>raw rows read</span></div>
+          <div><b>32</b><span>duplicates removed</span></div>
+          <div><b>173</b><span>text prices fixed</span></div>
+        </div>
+        <div class="tags"><span>Python</span><span>pandas</span><span>openpyxl</span></div>
+        <a class="code" href="https://github.com/mo-gohar/sales-report-automation">View the code on GitHub →</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="img/contacts.webp" width="1600" height="518" alt="Clean contact list in Excel with one row per person, international phone numbers and merged sources"></div>
+      <div>
+        <h3>Contact list cleaner</h3>
+        <p>A CRM export, event sign-ups and website leads merged into one list with no duplicates, ready for a CRM, WhatsApp or a mailing tool.</p>
+        <ul>
+          <li>Same person found across files by email or phone, even with a different spelling</li>
+          <li>Every phone number in one international format, email typos corrected</li>
+          <li>Look-alike names flagged for review instead of merged blindly</li>
+        </ul>
+        <div class="figs">
+          <div><b>609</b><span>rows in 3 files</span></div>
+          <div><b>368</b><span>unique contacts</span></div>
+          <div><b>74</b><span>email typos fixed</span></div>
+        </div>
+        <div class="tags"><span>pandas</span><span>phonenumbers</span><span>RapidFuzz</span></div>
+        <a class="code" href="https://github.com/mo-gohar/contact-list-cleaner">View the code on GitHub →</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot"><img src="img/dashboard.webp" width="1440" height="900" alt="Web sales dashboard with KPI cards, monthly revenue line, channel donut, product bars and a region heatmap"></div>
+      <div>
+        <h3>Interactive sales dashboard</h3>
+        <p>A web dashboard where an owner uploads this month's files and sees the business at a glance, without opening Excel.</p>
+        <ul>
+          <li>Filters for date, region, product and channel; every chart reacts</li>
+          <li>Each KPI shows its change against the previous period</li>
+          <li>Download exactly what is filtered as an Excel file</li>
+        </ul>
+        <div class="figs">
+          <div><b>12</b><span>months of data</span></div>
+          <div><b>2,603</b><span>clean order lines</span></div>
+          <div><b>5</b><span>live KPIs</span></div>
+        </div>
+        <div class="tags"><span>Streamlit</span><span>Plotly</span><span>pandas</span></div>
+        <a class="code" href="https://github.com/mo-gohar/sales-dashboard">View the code on GitHub →</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div class="shot pair">
+        <img src="img/invoice.webp" width="910" height="1287" alt="Generated PDF invoice with line items, 14% VAT and total due">
+        <img src="img/certificate.webp" width="1287" height="910" alt="Generated PDF certificate of completion with a unique certificate ID">
+      </div>
+      <div>
+        <h3>Bulk invoices and certificates</h3>
+        <p>One Excel sheet in, hundreds of branded PDFs out: an invoice for every customer or a certificate for every participant.</p>
+        <ul>
+          <li>Company details, VAT and colours set in a Settings sheet, no code changes</li>
+          <li>An invoice with a bad quantity or missing customer is not issued and is logged with its row</li>
+          <li>Each certificate gets a unique ID in an Excel register</li>
+        </ul>
+        <div class="figs">
+          <div><b>59</b><span>invoices made</span></div>
+          <div><b>43</b><span>certificates made</span></div>
+          <div><b>1</b><span>bad invoice blocked</span></div>
+        </div>
+        <div class="tags"><span>ReportLab</span><span>pandas</span></div>
+        <a class="code" href="https://github.com/mo-gohar/bulk-pdf-generator">View the code on GitHub →</a>
+      </div>
+    </article>
+
+    <article class="project">
+      <div>
+        <div class="shot"><img src="img/scraper.webp" width="1308" height="464" alt="Excel sheet of price changes: one new product, four price drops and one removed product"></div>
+        <div class="term" role="img" aria-label="Terminal output of the scraper's offline test run"><span class="d">$ python scraper.py   # offline test run</span>
+[ 1/3] Travel          7 products (1 page(s))
+[ 2/3] Mystery        26 products (2 page(s))
+[ 3/3] Poetry          4 products (1 page(s))
+<span class="g">Changes since last run: Price down: 4, New product: 1, Removed: 1</span></div>
+      </div>
+      <div>
+        <h3>Price tracker to Excel</h3>
+        <p>Collects every product and price from an online catalogue, and on each later run shows what went up, down, appeared or disappeared.</p>
+        <ul>
+          <li>Obeys robots.txt, waits between requests and retries with back-off</li>
+          <li>Handles categories and pagination; clickable links in Excel</li>
+          <li>Every run kept as a dated file for price history</li>
+        </ul>
+        <p class="note">Built for books.toscrape.com, a shop made for scraping practice. Live test: 69 real products from 3 categories in one run. The table above shows the change-detection test on an offline copy of its pages.</p>
+        <div class="tags"><span>requests</span><span>BeautifulSoup</span><span>openpyxl</span></div>
+        <a class="code" href="https://github.com/mo-gohar/price-scraper">View the code on GitHub →</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What I can do for you</h2>
+      <p>Fixed price per job, agreed before I start, based on a sample of your real file.</p>
+    </div>
+    <div class="grid3">
+      <div class="svc"><h3>Report automation</h3><p>The report you rebuild every week or month, produced by one click or on a schedule.</p><p class="io"><b>You send</b> last month's files and the report you make from them.</p></div>
+      <div class="svc"><h3>Data cleaning</h3><p>Duplicates, typos, mixed formats and broken numbers fixed, with a log of every change.</p><p class="io"><b>You send</b> the messy files and where the clean data should go.</p></div>
+      <div class="svc"><h3>Dashboards</h3><p>Excel or web dashboards that show your numbers at a glance and update when new data arrives.</p><p class="io"><b>You send</b> your data and the questions you ask of it.</p></div>
+      <div class="svc"><h3>Bulk documents</h3><p>Invoices, certificates, letters or labels generated from a spreadsheet as PDFs.</p><p class="io"><b>You send</b> one example document and the list.</p></div>
+      <div class="svc"><h3>Web data collection</h3><p>Prices or listings gathered into Excel from sites whose terms allow it, or from an official API.</p><p class="io"><b>You send</b> the site and the fields you need.</p></div>
+      <div class="svc"><h3>Fixes and small scripts</h3><p>An Excel formula, macro or Python script that broke or needs one more feature.</p><p class="io"><b>You send</b> the file and what it should do.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="process">
+  <div class="wrap">
+    <div class="section-head"><h2>How it works</h2><p>Short, clear and in writing at every step.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Send a sample</h3><p>A few rows of your real file with private details removed, and what you do by hand today.</p></div>
+      <div class="step"><h3>Get a fixed quote</h3><p>What the tool will do, what you will receive, the price and the delivery date.</p></div>
+      <div class="step"><h3>Receive a working tool</h3><p>Tested on your sample, with short instructions and a screen recording of it running.</p></div>
+      <div class="step"><h3>Adjust if needed</h3><p>Changes to match the agreed brief are included; new features are quoted separately.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="border-top:1px solid var(--line)">
+  <div class="wrap about">
+    <h2>About me</h2>
+    <div>
+      <p>I'm Mohamed, an electrical and electronic engineering student who likes turning tedious manual work into small, reliable tools. During an engineering internship I built an equipment-performance dashboard that replaced hand-filled tracking sheets.</p>
+      <p>I work in English and Arabic, and I care about one thing above all: the numbers in your report must be right, and you should be able to see why.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Have a spreadsheet you fix by hand?</h2>
+      <p style="margin-top:12px">Email me a sample and a sentence about what you do with it. I'll reply with how I'd automate it and a fixed price.</p>
+    </div>
+    <div>
+      <p class="mail">mo.gohar@outlook.com</p>
+      <div class="cta" style="margin-top:8px">
+        <a class="btn solid" href="mailto:mo.gohar@outlook.com?subject=Automation%20request">Write an email</a>
+        <a class="btn" href="#work">Back to projects</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:22px">
+  <div class="wrap"><span>© 2026 Mohamed Gohar</span><span>Python · Excel · Automation · <a href="https://github.com/mo-gohar">GitHub</a></span></div>
+</footer>
+
+</body>
+</html>
